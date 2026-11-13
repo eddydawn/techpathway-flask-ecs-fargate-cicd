@@ -13,10 +13,10 @@ permissions:
   contents: read
 
 env:
-  AWS_REGION: ${{ vars.AWS_REGION }}
-  ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
-  ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
-  ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: tech-challenge-1
+  ECS_CLUSTER: tech-challenge-cluster
+  ECS_SERVICE: tech-challenge-service
   CONTAINER_NAME: tech-challenge-1
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: arn:aws:iam::369607682838:role/tech-challenge-github-actions-role
           aws-region: us-east-1
 
       # 3. Log in to Amazon ECR
